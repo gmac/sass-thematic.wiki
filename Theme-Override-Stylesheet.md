@@ -1,3 +1,17 @@
+# Approach #1: Overrides
+
+With this approach, you'll compile your full Sass source into a base CSS asset. This base asset will include default values for theme variables. Then, you'll compile a secondary asset of your Sass source pruned down to just selectors that implement theme variables. This secondary asset will be very small by comparison to the first, and will be rendered multiple times using each set of theme-specific variables. In your final site presentation, you'll include your base CSS asset, with one small theme asset that overrides theme-specific values.
+
+**Pros**
+
+ * Having a hard time thinking of any.
+
+**Cons**
+
+ * More CSS asset requests and file weight due to loading multiple CSS renderings.
+ * Clunky selector targeting.
+ * (Slightly) slower CSS rendering performance.
+
 ## 1. Structure
 
 First, we setup a sanctioned file in our Sass library that defines all theme variables. We'll extract the names of these theme variables when generating a theme stylesheet. For example:

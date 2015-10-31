@@ -2,12 +2,13 @@ In this workflow, full Sass is compiled into a complete base CSS asset, and rend
 
 ![override](http://f.cl.ly/items/3v1L2m2W013X0A2G2C2c/override.png)
 
-SassThematic aids this approach by parsing a complete Sass source tree, and then pruning out Sass rules that do not implement theme variables. This reduced Sass source may be compiled with multiple sets of theme variables, or be compiled into a CSS template for runtime rendering.
+SassThematic aids this approach by parsing a complete Sass source tree, and then pruning out Sass rules that do not implement theme variables. This reduced Sass source may be compiled with multiple sets of theme variables, or processed into a [[template|Theme Template Workflow]].
 
 **Pros**
 
  * Conventional Sass workflow. The base asset is compiled using any standard Sass build tool.
  * Theme overrides are fairly easy to generate using manual build tasks.
+ * All raw assets remain formatted as plain vanilla Sass.
 
 **Cons**
 
@@ -154,15 +155,13 @@ $other-color: red;
 
 Use SassThematic's `parseThemeSass` method to generate this reduced Sass source, or use the `renderThemeCSS` method to generate flat CSS using a custom set of theme variables.
 
-## 4. Template
+## 4. Render
 
-Parsing theme variables into a view template is generally simpler to integrate than compiling custom assets for each theme. Therefore, we can also render our Sass theme into flat CSS with variable names passed through as template fields:
+Lastly, pruned Sass is rendered into plain CSS using custom sets of theme variables.
 
 ```css
-.theme { color: <%= theme-color %>; }
-.include-theme { color: <%= theme-color %>; }
+.theme { color: hotpink; }
+.include-theme { color: hotpink; }
 ```
 
-The only caveat with generating templates is that variable names need to pass through the actual Sass compiler as _literals_, therefore we cannot use theme variables as function arguments (ie: `tint($this-will-explode, 10)`) or in math expressions (ie: `$sad-trombone * 0.5`).
-
-Use SassThematic's `renderThemeTemplate` method to generate a CSS file with interpolation fields in place of theme variables. This template can then be served by your app as a view, and rendered with site theme data at runtime.
+Use SassThematic's `renderThemeCSS` method to generate CSS using custom sets of theme variable. Alternatively, this step in the process could transform the override stylesheet into a [[template|Theme Template Workflow]].

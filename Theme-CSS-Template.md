@@ -8,7 +8,7 @@ In this approach, full Sass is compiled into a complete CSS asset with theme var
 .themed { color: {{ theme_color }}; }
 ```
 
-SassThematic aids this approach by transforming theme variables into Sass compiler-safe field identifiers, and then post-processes for transforming identifiers back into values (for a CSS asset), and into interpolation fields (for a template asset).
+SassThematic aids this approach by transforming theme variables into compiler-safe field identifiers, and then transforms identifiers into interpolation fields (for a template asset), and into plain values (for a CSS asset).
 
 **Pros**
 

@@ -1,15 +1,18 @@
-# Approach #1: Overrides
+With this approach, full Sass source is compiled into a base CSS asset. This base CSS is rendered with default values for theme variables. Then, a secondary asset is compiled from only the Sass source that implements theme variables. This secondary asset will be very small by comparison to the first, and is included after the base asset to override appearances for themed elements.
 
-With this approach, you'll compile your full Sass source into a base CSS asset. This base asset will include default values for theme variables. Then, you'll compile a secondary asset of your Sass source pruned down to just selectors that implement theme variables. This secondary asset will be very small by comparison to the first, and will be rendered multiple times using each set of theme-specific variables. In your final site presentation, you'll include your base CSS asset, with one small theme asset that overrides theme-specific values.
+![override](http://f.cl.ly/items/3v1L2m2W013X0A2G2C2c/override.png)
+
+SassThematic aids this approach by reconstructing a complete Sass source tree, and then automatically pruning out Sass selectors and declarations that do not implement theme variables. This reduced Sass source may be compiled with multiple sets of theme-specific variables, or be compiled into a CSS template.
 
 **Pros**
 
- * Having a hard time thinking of any.
+ * Sticks to fairly standard Sass workflows. The base asset can be readily compiled using any Sass build tool, and always produces a baseline CSS asset.
+ * Theme overrides can be precompiled into static assets.
 
 **Cons**
 
- * More CSS asset requests and file weight due to loading multiple CSS renderings.
- * Clunky selector targeting.
+ * More CSS asset requests and asset weight due to loading multiple CSS files.
+ * Layered CSS rules makes style selectors clunky to work with (especially when it comes to zero-weight selectors such as `:hover` styles).
  * (Slightly) slower CSS rendering performance.
 
 ## 1. Structure

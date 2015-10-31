@@ -121,6 +121,8 @@ $other-color: red;
 }
 ```
 
+You may use SassThematic's `parseAST` method to reconstitute your deeply-nested source tree into a flattened source tree with all `@import` statements resolved.
+
 ## 3. Prune
 
 Now SassThematic traverses the parsed AST, dropping any rulesets and/or declarations that do not implement a theme variable (dropped syntax is replaced by a comment). This pruning accounts for `@include`, `@extend`, and many other inflected rule dependencies. This results in a minimal Sass file that can be compiled with new theme variables prepended:
@@ -150,6 +152,8 @@ $other-color: red;
 }
 ```
 
+Use SassThematic's `parseThemeSass` method to generate this reduced Sass source, or use the `renderThemeCSS` method to generate flat CSS using a custom set of theme variables.
+
 ## 4. Template
 
 Parsing theme variables into a view template is generally simpler to integrate than compiling custom assets for each theme. Therefore, we can also render our Sass theme into flat CSS with variable names passed through as template fields:
@@ -160,3 +164,5 @@ Parsing theme variables into a view template is generally simpler to integrate t
 ```
 
 The only caveat with generating templates is that variable names need to pass through the actual Sass compiler as _literals_, therefore we cannot use theme variables as function arguments (ie: `tint($this-will-explode, 10)`) or in math expressions (ie: `$sad-trombone * 0.5`).
+
+Use SassThematic's `renderThemeTemplate` method to generate a CSS file with interpolation fields in place of theme variables. This template can then be served by your app as a view, and rendered with site theme data at runtime.

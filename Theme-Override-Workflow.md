@@ -8,7 +8,7 @@ SassThematic aids this approach by parsing a complete Sass source tree, and then
 
  * Conventional Sass workflow. The base asset is compiled using any standard Sass build tool.
  * Theme overrides are fairly easy to generate using manual build tasks.
- * All theme variable values are available during Sass compile, so may be utilized by Sass.
+ * All theme values are available during Sass compile, so may be utilized by Sass.
 
 **Cons**
 

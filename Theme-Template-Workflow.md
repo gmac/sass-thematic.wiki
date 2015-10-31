@@ -146,11 +146,11 @@ Use SassThematic's `renderThemeTemplate` method to automate this task.
 
 Because template values are rendered at runtime _after_ CSS has been compiled, Sass may not utilize any theme variable in any context that requires a value. Thus, the following restrictions apply:
 
-* Theme variables may NOT be used in **Sass functions**.
-* Theme variables may NOT be used in **math operations**.
-* Theme variables may NOT be used in **interpolations**.
+* Theme variables **may NOT be used inSass functions**.
+* Theme variables **may NOT be used in math operations**.
+* Theme variables **may NOT be used in interpolations**.
 
-```
+```scss
 .invalid {
   // invalid Sass function argument:
   color: tint(____theme-color____, 10%);

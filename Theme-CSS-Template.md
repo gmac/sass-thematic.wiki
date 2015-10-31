@@ -82,6 +82,17 @@ Next, SassThematic will transform theme variables into a special literal field s
 }
 ```
 
+Use SassThematic's `parseTemplateSass` method to generate these field literals, or better yet: just write your raw Sass source using this field syntax (and skip the pre-process step). If your target output format is always a template, then there is no practical value in masquerading template fields as Sass variables.
+
+If you do choose to write your raw Sass source using these field identifiers, then you can safely omit all `@import '<theme_vars>';` statements, and configure the SassThematic engine using a JSON mapping of your variable names and their default values:
+
+```
+{
+  "theme-color": "green",
+  "theme-font": "'Droid Sans'"
+}
+```
+
 ## 3) Render
 
 Now SassThematic sends the template-safe Sass string through the Sass compiler, rendering it into CSS. The resulting CSS will still have all field identifiers in place.
@@ -126,3 +137,5 @@ Finally, SassThematic post-processes these field literals into finished assets. 
   font-family: serif;
 }
 ```
+
+Use SassThematic's `renderThemeTemplate` method to automate this task.

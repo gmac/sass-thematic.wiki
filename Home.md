@@ -9,4 +9,4 @@
 ```
 
 * [[Theme Override Stylesheet|Theme Override Stylesheet]]
-* [[Full-CSS Themed Template|Themed CSS Template]]
+* [[Full-CSS Themed Template|Theme CSS Template]]

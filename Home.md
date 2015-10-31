@@ -8,5 +8,7 @@
                                                                                                                                            
 ```
 
-* [[Theme Override Stylesheet|Theme Override Stylesheet]]
-* [[Full-CSS Themed Template|Theme CSS Template]]
+## Workflows:
+
+* [[Theme Override Stylesheet]]
+* [[Themed CSS Template]]

@@ -1,8 +1,8 @@
-In this workflow, full Sass is compiled into a complete base CSS asset, and rendered with default values for theme variables. Then a secondary asset is compiled with _only_ the Sass rules that implement theme variables. This secondary asset is very small by comparison to the first, and is rendered once with each set of theme variables. By placing a themed CSS asset onto a page after the base CSS asset, the themed asset will override the appearances of themed elements.
+In this workflow, Sass is compiled into a base CSS asset, and rendered using default values for theme variables. Then, a secondary asset is compiled with _only_ the Sass rules that implement theme variables. This secondary asset is very small by comparison to the first, and is rendered once using each set of theme variables. By placing a themed CSS asset onto a page after the base CSS asset, the themed asset will override the appearances of themed elements.
 
 ![override](http://f.cl.ly/items/1n3f1c1Z3X2Q2K121O3T/theme_override.png)
 
-SassThematic aids this approach by parsing a complete Sass source tree, and then pruning out Sass rules that do not implement theme variables. This reduced Sass source may be compiled with multiple sets of theme variables, or processed into a [[template|Theme Template Workflow]].
+SassThematic assists this workflow by parsing Sass source trees, and then pruning out Sass rules that do not implement theme variables. This reduced Sass may then be compiled with multiple sets of theme variables, or processed into a [[template|Theme Template Workflow]].
 
 **Pros**
 

@@ -159,6 +159,18 @@ Use SassThematic's `parseThemeSass` method to generate this reduced Sass source,
 
 Lastly, pruned Sass is rendered into plain CSS using custom sets of theme variables.
 
+```javascript
+thematic.renderThemeCSS({
+  file: './main.scss',
+  varsFile: './_theme_vars.scss',
+  themeData: '$theme-color: hotpink;',
+}, function(err, cssString) {
+   console.log(cssString);
+});
+```
+
+Result:
+
 ```css
 .theme { color: hotpink; }
 .include-theme { color: hotpink; }

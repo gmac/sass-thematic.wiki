@@ -159,8 +159,8 @@ Because template values are rendered at runtime _after_ CSS has been compiled, S
   margin: ____theme-size____ + 50;
 
   // invalid Sass interpolation:
-  .#{ ____theme-name____ }_rule {
-
+  .#{ ____theme-name____ }-rule {
+    color: red;
   }
 }
 ```

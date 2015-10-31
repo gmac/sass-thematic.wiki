@@ -13,7 +13,7 @@ SassThematic aids this approach by parsing a complete Sass source tree, and then
 
  * More CSS asset requests and asset weight due to loading multiple CSS files. Also, (slightly) slower CSS rendering performance.
  * Layered CSS rules make style selectors clunky to target (especially zero-weight selectors such as `:hover` conflicting between base and override sheets).
- * Tricky to live-compile theme override assets during active development, therefore harder to maintain a live development preview of the themed presentation.
+ * Tricky to live-compile theme override assets during active development, therefore harder to see an accurate preview of the themed presentation.
 
 # Process
 

@@ -146,8 +146,22 @@ Use SassThematic's `renderThemeTemplate` method to automate this task.
 
 Because template values are rendered at runtime _after_ CSS has been compiled, Sass may not utilize any theme variable in any context that requires a value. Thus, the following restrictions apply:
 
-* Theme variables may NOT be used in Sass functions, ex: `tint(____theme-color____, 10%);`
-* Theme variables may NOT be used in math operations, ex: `____theme-size____ + 50;`
-* Theme variables may NOT be used in interpolations, ex: `.#{ ____theme-name____ }_rule { ...`
+* Theme variables may NOT be used in **Sass functions**.
+* Theme variables may NOT be used in **math operations**.
+* Theme variables may NOT be used in **interpolations**.
 
+```
+.invalid {
+  // invalid Sass function argument:
+  color: tint(____theme-color____, 10%);
+
+  // invalid Sass math operation:
+  margin: ____theme-size____ + 50;
+
+  // invalid Sass interpolation:
+  .#{ ____theme-name____ }_rule {
+
+  }
+}
+```
 When compiling templates, always think of theme variables as just _field placeholders_ that Sass observes in a very literal format (ie: a string). When planning your set of theme variables, simply include fields for transformed values, such as `theme-color-tint10`, to overcome these pre-compiler limitations.

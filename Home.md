@@ -10,5 +10,5 @@
 
 ## Workflows:
 
-* [[Theme Override Stylesheet]]
-* [[Themed CSS Template]]
+* [[Theme Override Workflow]]
+* [[Theme Template Workflow]]

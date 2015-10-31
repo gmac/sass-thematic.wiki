@@ -22,7 +22,7 @@ SassThematic aids this workflow by transforming theme variables into compiler-sa
  * Involved setup process, and requires a highly-customized Sass workflow.
  * Tricky to live-compile template assets during active development.
 
-While this workflow has much heavier process requirements, it works overall better at scale.
+_While this workflow has much heavier process requirements, it works overall better at scale when building sizable applications._
 
 # Process
 

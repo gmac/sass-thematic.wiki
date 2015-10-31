@@ -21,3 +21,78 @@ SassThematic aids this approach by transforming theme variables into Sass compil
 
  * Involved setup process, and requires a highly-customized Sass workflow to generate.
  * Tricky to live-compile template assets during active development.
+
+# Process
+
+## 1) Structure
+
+First, we setup a sanctioned Sass file that defines all theme variable names mapped to their default values. For example:
+
+**In *_theme_vars.scss*:**
+
+```css
+$theme-color: green;
+$theme-font: 'Droid Sans';
+```
+
+**In *_other_vars.scss*:**
+
+```css
+$other-color: red;
+$other-font: serif;
+```
+
+**In *main.scss*:**
+
+```css
+@import 'theme_vars';
+@import 'other_vars';
+
+.site {
+  .theme {
+    color: $theme-color;
+    font-family: $theme-font;
+  }
+
+  .other {
+    color: $other-color;
+    font-family: $other-font;
+  }
+}
+```
+
+## 2) Insert field identifiers
+
+Next, SassThematic will transform theme variables into a special literal field syntax. These fields are simply CSS identifiers (like `sans`, or `red`) that the Sass compiler ignores as a string value. These literal fields will pass our theme variables safely through the Sass compilation step.
+
+```css
+@import 'theme_vars';
+@import 'other_vars';
+
+.site {
+  .theme {
+    color: ____theme-color____;
+    font-family: ____theme-font____;
+  }
+
+  .other {
+    color: $other-color;
+    font-family: $other-font;
+  }
+}
+```
+
+## 3) Render
+
+Now SassThematic sends the template-safe Sass string through the Sass compiler, rendering it into CSS. The resulting CSS will still have all field identifiers in place.
+
+```css
+.site .theme {
+  color: ____theme-color____;
+  font-family: ____theme-font____;
+}
+.site .other {
+  color: red;
+  font-family: serif;
+}
+```

@@ -13,8 +13,8 @@ SassThematic aids this approach by transforming theme variables into compiler-sa
 **Pros**
 
  * Fewer network requests, less file weight, and faster browser rendering than theme overrides.
- * Drastically simpler (and more predictable) styling than with theme overrides.
- * Really easy app integration – just serve CSS as a view rendered with a set of theme variables.
+ * Drastically simpler (and more predictable) style targeting than with theme overrides.
+ * Easy app integration – just serve CSS as a view rendered with theme variables.
  * Faster deploy – compile _one_ CSS asset that gets rendered at runtime, versus compiling `N` unique assets during deploy for each set of theme variables.
 
 **Cons**

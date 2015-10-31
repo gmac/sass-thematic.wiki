@@ -16,7 +16,7 @@ SassThematic aids this approach by parsing a complete Sass source tree, and then
  * Layered CSS rules make style selectors clunky to target (especially zero-weight selectors such as `:hover` included in the base stylesheet).
  * Theme overrides are difficult (but possible) to live-compile during active development.
 
-# Example
+# Process
 
 ## 1. Structure
 

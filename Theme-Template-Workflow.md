@@ -1,4 +1,4 @@
-In this approach, full Sass is compiled into a complete CSS asset with theme variables transformed into application-specific template fields. This CSS template asset is served as a view by a web application, and theme variable values are rendered into the asset at runtime.
+In this workflow, Sass is compiled into a CSS asset with theme variables transformed into application-specific template fields. This CSS template asset is served as a view by a web application, and theme variable values are rendered into the asset at runtime.
 
 ```css
 /* ERB */
@@ -8,7 +8,7 @@ In this approach, full Sass is compiled into a complete CSS asset with theme var
 .themed { color: {{ theme_color }}; }
 ```
 
-SassThematic aids this approach by transforming theme variables into compiler-safe field identifiers, and then transforms identifiers into interpolation fields (for a template asset), and into plain values (for a CSS asset).
+SassThematic aids this workflow by transforming theme variables into compiler-safe field identifiers, and then transforming those back into interpolation fields (for template assets), or plain values (for CSS assets).
 
 **Pros**
 
@@ -21,6 +21,8 @@ SassThematic aids this approach by transforming theme variables into compiler-sa
 
  * Involved setup process, and requires a highly-customized Sass workflow.
  * Tricky to live-compile template assets during active development.
+
+While this workflow has much heavier process requirements, it works overall better at scale.
 
 # Process
 

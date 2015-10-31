@@ -65,7 +65,7 @@ $other-font: serif;
 
 ## 2) Insert field identifiers
 
-Next, SassThematic will transform theme variables into a special literal field syntax. These fields are simply CSS identifiers (like `sans`, or `red`) that the Sass compiler ignores as a string value. These literal fields will pass our theme variables safely through the Sass compilation step. Note that [[restrictions apply|#restrictions]] on how field literals may be used within your Sass source.
+Next, SassThematic will transform theme variables into a special literal field syntax. These fields are simply CSS identifiers (like `sans`, or `red`) that the Sass compiler ignores as a string value. These literal fields will pass our theme variables safely through the Sass compilation step. Note that [[restrictions apply|Theme-Template-Workflow#restrictions]] on how field literals may be used within your Sass source.
 
 ```css
 @import 'theme_vars';

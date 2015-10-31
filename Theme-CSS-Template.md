@@ -19,7 +19,7 @@ SassThematic aids this approach by transforming theme variables into compiler-sa
 
 **Cons**
 
- * Involved setup process, and requires a highly-customized Sass workflow to generate.
+ * Involved setup process, and requires a highly-customized Sass workflow.
  * Tricky to live-compile template assets during active development.
 
 # Process

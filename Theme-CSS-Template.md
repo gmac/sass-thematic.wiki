@@ -96,3 +96,33 @@ Now SassThematic sends the template-safe Sass string through the Sass compiler, 
   font-family: serif;
 }
 ```
+
+## 4) Post-process
+
+Finally, SassThematic post-processes these field literals into finished assets. Fields may be transformed into template interpolations for a template asset, and/or filled in with the original variable default values to generate a rendered CSS asset.
+
+**Rendered as template:**
+
+```css
+.site .theme {
+  color: <%= @theme[:theme_color] %>;
+  font-family: <%= @theme[:theme_font] %>;
+}
+.site .other {
+  color: red;
+  font-family: serif;
+}
+```
+
+**Rendered as CSS:**
+
+```css
+.site .theme {
+  color: green;
+  font-family: 'Droid Sans';
+}
+.site .other {
+  color: red;
+  font-family: serif;
+}
+```

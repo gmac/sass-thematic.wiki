@@ -1,4 +1,4 @@
-In this approach, full Sass is compiled into a complete base CSS asset, and rendered with default values for theme variables. Then a secondary asset is compiled with _only_ the Sass rules that implement theme variables. This secondary asset is very small by comparison to the first, and is rendered once with each set of theme variables. By placing a themed CSS asset onto a page after the base CSS asset, the themed asset will override the appearances of themed elements.
+In this workflow, full Sass is compiled into a complete base CSS asset, and rendered with default values for theme variables. Then a secondary asset is compiled with _only_ the Sass rules that implement theme variables. This secondary asset is very small by comparison to the first, and is rendered once with each set of theme variables. By placing a themed CSS asset onto a page after the base CSS asset, the themed asset will override the appearances of themed elements.
 
 ![override](http://f.cl.ly/items/3v1L2m2W013X0A2G2C2c/override.png)
 

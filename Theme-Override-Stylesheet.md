@@ -1,4 +1,4 @@
-With this approach, full Sass source is compiled into a base CSS asset. This base CSS is rendered with default values for theme variables. Then, a secondary asset is compiled from only the Sass source that implements theme variables. This secondary asset will be very small by comparison to the first, and is included after the base asset to override appearances for themed elements.
+With this approach, full Sass source is compiled into a base CSS asset. This base CSS is rendered with default values for theme variables. Then, a secondary asset is compiled with _only_ the Sass rules that implement theme variables. This secondary asset is very small by comparison to the first, and is rendered once for each set of theme variables. By including a themed CSS asset into a page after the base CSS asset, the themed asset will override the appearances of themed elements.
 
 ![override](http://f.cl.ly/items/3v1L2m2W013X0A2G2C2c/override.png)
 

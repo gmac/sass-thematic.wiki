@@ -16,6 +16,8 @@ SassThematic aids this approach by parsing a complete Sass source tree, and then
  * Layered CSS rules make style selectors clunky to target (especially zero-weight selectors such as `:hover` included in the base stylesheet).
  * Theme overrides are difficult (but possible) to live-compile during active development.
 
+# Example
+
 ## 1. Structure
 
 First, we setup a sanctioned file in our Sass library that defines all theme variables. We'll extract the names of these theme variables when generating a theme stylesheet. For example:

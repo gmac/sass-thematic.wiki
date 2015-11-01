@@ -8,21 +8,19 @@ In this workflow, Sass is compiled into a CSS asset with theme variables transfo
 .themed { color: {{ theme_color }}; }
 ```
 
-SassThematic aids this workflow by transforming theme variables into compiler-safe field identifiers, and then transforming those back into interpolation fields (for template assets), or plain values (for CSS assets).
+SassThematic assists this workflow by transforming theme variables into compiler-safe field identifiers, and then transforming those identifiers back into interpolation fields (for template assets), or plain values (for CSS assets).
 
 **Pros**
 
  * Fewer network requests, less file weight, and faster browser rendering than theme overrides.
- * Drastically simpler (and more predictable) style targeting than with theme overrides.
- * Easy app integration – just serve CSS as a view rendered with theme variables.
- * Faster deploy – compile _one_ CSS asset that gets rendered at runtime, versus compiling `N` unique assets during deploy for each set of theme variables.
+ * Drastically simpler (and more predictable) style selector targeting than with theme overrides.
+ * Easy app integration – just serve CSS as a view rendered with theme variables, and set cache control.
+ * Faster deploy – render a single CSS template rather than a unique asset for each set of theme variables.
 
 **Cons**
 
- * Involved setup process, and requires a highly-customized Sass workflow.
- * Theme values are post-processed, thus may not be utilized/transformed by Sass functions.
-
-_While this workflow has much heavier process requirements, it works overall better at scale when building sizable applications._
+ * Involved setup process with a highly-customized Sass workflow.
+ * Theme values are rendered at runtime, thus may not be transformed during Sass compilation.
 
 # Process
 
@@ -63,9 +61,9 @@ $other-font: serif;
 }
 ```
 
-## 2) Insert field identifiers
+## 2) Field Identifiers
 
-Next, SassThematic will transform theme variables into a special literal field syntax. These fields are simply CSS identifiers (like `sans`, or `red`) that the Sass compiler ignores as a string value. These literal fields will pass our theme variables safely through the Sass compilation step. Note that [[restrictions apply|Theme-Template-Workflow#restrictions]] on how field literals may be used within your Sass source.
+Next, SassThematic will transform theme variables into a special field identifier syntax. These fields are simply CSS identifiers (like `sans`, or `red`) that the Sass compiler ignores as string values. These field identifiers pass variable name implementations safely through the Sass compilation step. Note that there are hard [[restrictions|Theme-Template-Workflow#restrictions]] on how field identifiers may be used in Sass, because theme values are filled in a _runtime_ instead of during Sass pre-compile.
 
 ```css
 @import 'theme_vars';
@@ -84,11 +82,13 @@ Next, SassThematic will transform theme variables into a special literal field s
 }
 ```
 
-Use SassThematic's `parseTemplateSass` method to generate these field literals, or better yet: just write your raw Sass source using this field syntax (and skip the pre-process step). If your target output format is always a template, then there is no practical value in masquerading template fields as Sass variables.
+### Can I just use fields?
 
-If you do choose to write your raw Sass source using these field identifiers, then you can safely omit all `@import '<theme_vars>';` statements, and configure the SassThematic engine using a JSON mapping of your variable names and their default values:
+Sure. If you're planning to only compile your Sass into a template, then there's no practical reason to make theme variables _look like_ Sass variables, even though they can't be _used like_ Sass variables. In that case, just write your raw Sass using the field identifiers syntax and omit all `@import` statements for theme variables. Then, configure SassThematic with a JSON variables mapping as the `varsFile` option:
 
-```
+**In *theme_vars.json*, passed as the `varsFile` config option:**
+
+```json
 {
   "theme-color": "green",
   "theme-font": "'Droid Sans'"

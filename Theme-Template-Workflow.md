@@ -63,7 +63,7 @@ $other-font: serif;
 
 ## 2) Field Identifiers
 
-Next, SassThematic will transform theme variables into a special field identifier syntax. These fields are simply CSS identifiers (like `sans`, or `red`) that the Sass compiler ignores as string values. These field identifiers pass variable name implementations safely through the Sass compilation step. Note that there are hard [[restrictions|Theme-Template-Workflow#restrictions]] on how field identifiers may be used in Sass, because theme values are filled in a _runtime_ instead of during Sass pre-compile.
+Next, SassThematic will transform theme variables into a special field identifier syntax. These fields are simply CSS identifiers (like `sans`, or `red`) that the Sass compiler ignores as string values. These field identifiers pass variable name implementations safely through the Sass compilation step. Note that there are [[hard restrictions|Theme-Template-Workflow#restrictions]] on how field identifiers may be used in Sass, because theme values are filled in at _runtime_ instead of during Sass pre-compile.
 
 ```css
 @import 'theme_vars';
@@ -84,9 +84,9 @@ Next, SassThematic will transform theme variables into a special field identifie
 
 ### Can I just use fields?
 
-Sure. If you're planning to only compile your Sass into a template, then there's no practical reason to make theme variables _look like_ Sass variables, even though they can't be _used like_ Sass variables. In that case, just write your raw Sass using the field identifiers syntax and omit all `@import` statements for theme variables. Then, configure SassThematic with a JSON variables mapping as the `varsFile` option:
+Sure. If you're planning to only compile your Sass into a template, then there's no practical reason to make theme variables _look like_ Sass variables, even though they can't be _used like_ Sass variables. In that case, just write your raw Sass using the field identifiers syntax and omit all `@import` statements for theme variables. Then, configure SassThematic with a JSON variables mapping as the `varsFile` option.
 
-**In *theme_vars.json*, passed as the `varsFile` config option:**
+**In *theme_vars.json*,** passed as the `varsFile` config option:
 
 ```json
 {
@@ -97,7 +97,7 @@ Sure. If you're planning to only compile your Sass into a template, then there's
 
 ## 3) Render
 
-Now SassThematic sends the template-safe Sass string through the Sass compiler, rendering it into CSS. The resulting CSS will still have all field identifiers in place.
+Now SassThematic sends the field-safe Sass through the Sass compiler, rendering it into CSS. The resulting CSS will still have all field identifiers in place:
 
 ```css
 .site .theme {
@@ -112,9 +112,9 @@ Now SassThematic sends the template-safe Sass string through the Sass compiler, 
 
 ## 4) Post-process
 
-Finally, SassThematic post-processes these field literals into finished assets. Fields may be transformed into template interpolations for a template asset, and/or filled in with the original variable default values to generate a rendered CSS asset.
+Finally, SassThematic post-processes this rendered CSS into finished assets by mutating the field identifiers. Fields may be transformed into template interpolations for a template asset, and/or filled in with the original variable default values for a rendered CSS asset.
 
-**Rendered as template:**
+**Processed into a template:**
 
 ```css
 .site .theme {
@@ -127,7 +127,7 @@ Finally, SassThematic post-processes these field literals into finished assets. 
 }
 ```
 
-**Rendered as CSS:**
+**Processed into CSS:**
 
 ```css
 .site .theme {
@@ -140,11 +140,9 @@ Finally, SassThematic post-processes these field literals into finished assets. 
 }
 ```
 
-Use SassThematic's `renderThemeTemplate` method to automate this task.
-
 # Restrictions
 
-Because template values are rendered at runtime _after_ CSS has been compiled, Sass may not utilize any theme variable in a context that requires a value. Thus, the following restrictions apply:
+Because template values are rendered at runtime _after_ CSS has been compiled, Sass may not utilize any theme variable in a context that requires a value. Basically, Sass only knows theme variables by their literal name _as placeholders_ while rendering for a template. Thus, the following restrictions apply:
 
 * Theme variables **may NOT be used in Sass functions**.
 * Theme variables **may NOT be used in math operations**.
@@ -164,4 +162,5 @@ Because template values are rendered at runtime _after_ CSS has been compiled, S
   }
 }
 ```
-When compiling templates, always think of theme variables as just _field placeholders_ that Sass observes in a very literal format (ie: a string). When planning your set of theme variables, simply include fields for transformed values, such as `theme-color-tint10`, to overcome these pre-compiler limitations.
+
+To mitigate these restrictions, consider including fields for transformed values (such as `theme-color-tint10`) while assembling your application's collection of theme variables.

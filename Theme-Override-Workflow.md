@@ -6,13 +6,13 @@ SassThematic assists this workflow by parsing Sass source trees, and then prunin
 
 **Pros**
 
- * Conventional Sass workflow. The base asset is compiled using any standard Sass build tool.
+ * Conventional Sass workflows; the base asset is compiled using any standard Sass build tool.
  * Theme overrides are fairly easy to generate using manual build tasks.
- * All theme values are available during Sass compile, so may be utilized by Sass.
+ * All theme variables are available during Sass compile, so may be utilized by Sass.
 
 **Cons**
 
- * More CSS asset requests and asset weight due to loading multiple CSS files. Also, (slightly) slower CSS rendering performance.
+ * More CSS asset requests and file weight. Also, (slightly) slower CSS rendering performance.
  * Layered CSS rules make style selectors clunky to target (especially zero-weight selectors such as `:hover` conflicting between base and override sheets).
  * Tricky to live-compile theme override assets during active development, therefore harder to see accurate previews of the themed presentation.
  * Slower to deploy when `N` override assets must be pre-compiled; one for each set of theme variables.
@@ -122,8 +122,6 @@ $other-color: red;
 }
 ```
 
-You may use SassThematic's `parseAST` method to reconstitute your deeply-nested source tree into a flattened source tree with all `@import` statements resolved.
-
 ## 3. Prune
 
 Now SassThematic traverses the parsed AST, dropping any rulesets and/or declarations that do not implement a theme variable (dropped syntax is replaced by a comment). This pruning accounts for `@include`, `@extend`, and many other inflected rule dependencies. This results in a minimal Sass file that can be compiled with new theme variables prepended:
@@ -153,11 +151,9 @@ $other-color: red;
 }
 ```
 
-Use SassThematic's `parseThemeSass` method to generate this reduced Sass source, or use the `renderThemeCSS` method to generate flat CSS using a custom set of theme variables.
-
 ## 4. Render
 
-Lastly, pruned Sass is rendered into plain CSS using custom sets of theme variables.
+Lastly, pruned Sass is rendered into plain CSS with custom sets of theme variables.
 
 ```javascript
 thematic.renderThemeCSS({
@@ -169,11 +165,19 @@ thematic.renderThemeCSS({
 });
 ```
 
-Result:
+**Result:**
 
 ```css
 .theme { color: hotpink; }
 .include-theme { color: hotpink; }
 ```
 
-Use SassThematic's `renderThemeCSS` method to generate CSS using custom sets of theme variable. Alternatively, this step in the process could transform the override stylesheet into a [[template|Theme Template Workflow]].
+Alternatively, this step in the process could transform the override stylesheet into a [[template|Theme Template Workflow]].
+
+# API quick reference
+
+I want to...
+
+* just generate an AST of my deeply-nested source tree with all `@import` statements resolved. Use `parseAST` (full) or `parseThemeAST` (reduced).
+* just generate a string of Sass rules that implement theme variables. Use `parseThemeSass`.
+* render a CSS override asset using a custom set of theme variables. Use `renderThemeCSS`.

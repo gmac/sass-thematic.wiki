@@ -175,6 +175,17 @@ thematic.renderThemeCSS({
 
 Alternatively, this step in the process could transform the override stylesheet into a [[template|Theme Template Workflow]].
 
+# Pruning for overrides
+
+SassThematic currently supports the following pruning implementations:
+
+* Removing unthemed rulesets and declarations.
+* Removing unthemed mixins and their `@include` implementation.
+* Removing unthemed `@extend` implementations.
+* Removing unthemed loops (`@for`, `@each`), with basic local variable inflection.
+
+This parser is a self-acknowledged 90% system that attempts to provide good automation for conventional use cases. Sass is a complex and nuanced language, therefore all of these pruning implementations undoubtedly have holes. For best results, review the [tests specs](https://github.com/gmac/sass-thematic/tree/master/test) to see what capabilities exist, and moderate complexity while implementing theme variables.
+
 # API quick reference
 
 I want to...

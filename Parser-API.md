@@ -1,0 +1,1 @@
+The main library API (documented in the README) provides an interface for common workflows. However, when creating build tools, you may want to bypass the main API and work with the Thematic parser itself.
